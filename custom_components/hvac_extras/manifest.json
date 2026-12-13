@@ -4,10 +4,10 @@
   "codeowners": ["@max-lyulchenko"],
   "config_flow": true,
   "dependencies": ["sensor", "switch"],
-  "documentation": "https://github.com/max-lyulchenko/hvac-extras-card",
+  "documentation": "https://github.com/max-lyulchenko/hvac-extras",
   "integration_type": "helper",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/max-lyulchenko/hvac-extras-card/issues",
+  "issue_tracker": "https://github.com/max-lyulchenko/hvac-extras/issues",
   "requirements": [],
   "version": "2026.11.0.0"
 }
