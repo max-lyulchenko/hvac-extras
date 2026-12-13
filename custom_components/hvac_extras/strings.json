@@ -1,0 +1,76 @@
+{
+  "title": "HVAC Extras",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Create an HVAC thermostat",
+        "description": "Keeps the temperature of an external sensor by switching the HVAC unit with a smart switch, and watches the power the unit draws.",
+        "data": {
+          "name": "Name",
+          "temperature_sensor": "Temperature sensor",
+          "switch": "HVAC switch",
+          "power_sensor": "HVAC power sensor",
+          "mode": "Mode",
+          "tolerance": "Tolerance",
+          "min_cycle_duration": "Minimum cycle duration",
+          "sensor_timeout": "Sensor timeout",
+          "power_threshold": "Running power",
+          "fault_delay": "No power delay",
+          "min_temp": "Minimum target temperature",
+          "max_temp": "Maximum target temperature",
+          "target_temp_step": "Target temperature step"
+        },
+        "data_description": {
+          "temperature_sensor": "The room temperature the thermostat keeps.",
+          "switch": "The smart switch (for example Zigbee) that turns the HVAC unit on and off.",
+          "power_sensor": "Optional. The power the HVAC unit draws, often a sensor of the same smart switch.",
+          "mode": "Heating turns the unit on below the target, cooling above it.",
+          "tolerance": "How far the temperature may drift from the target before the unit switches.",
+          "min_cycle_duration": "The unit stays on or off at least this long, to spare it short cycles. Default 5 minutes.",
+          "sensor_timeout": "With no reading for this long the unit is turned off. 0 turns the check off. Default 30 minutes.",
+          "power_threshold": "Below this power the unit counts as not running.",
+          "fault_delay": "How long the switch may be on with the unit not running before it is reported as a problem. Default 2 minutes."
+        }
+      }
+    },
+    "error": {
+      "negative_tolerance": "The tolerance can't be negative.",
+      "min_max_temp": "The minimum target temperature must be below the maximum.",
+      "same_entity": "The power sensor can't be the switch."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "[%key:config::step::user::title%]",
+        "data": {
+          "temperature_sensor": "[%key:config::step::user::data::temperature_sensor%]",
+          "switch": "[%key:config::step::user::data::switch%]",
+          "power_sensor": "[%key:config::step::user::data::power_sensor%]",
+          "mode": "[%key:config::step::user::data::mode%]",
+          "tolerance": "[%key:config::step::user::data::tolerance%]",
+          "min_cycle_duration": "[%key:config::step::user::data::min_cycle_duration%]",
+          "sensor_timeout": "[%key:config::step::user::data::sensor_timeout%]",
+          "power_threshold": "[%key:config::step::user::data::power_threshold%]",
+          "fault_delay": "[%key:config::step::user::data::fault_delay%]",
+          "min_temp": "[%key:config::step::user::data::min_temp%]",
+          "max_temp": "[%key:config::step::user::data::max_temp%]",
+          "target_temp_step": "[%key:config::step::user::data::target_temp_step%]"
+        }
+      }
+    },
+    "error": {
+      "negative_tolerance": "[%key:config::error::negative_tolerance%]",
+      "min_max_temp": "[%key:config::error::min_max_temp%]",
+      "same_entity": "[%key:config::error::same_entity%]"
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "heat": "Heating",
+        "cool": "Cooling"
+      }
+    }
+  }
+}
